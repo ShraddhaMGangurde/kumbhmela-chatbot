@@ -1,0 +1,16 @@
+{% extends "mela/base.html" %}
+
+{% block content %}
+<h2>Package Booked Successfully Done !!</h2>
+
+<p><b>Customer Name:</b> {{ booking.customer_name }}</p>
+<p><b>Mobile No:</b> {{ booking.mobile_no }}</p>
+<p><b>Package:</b> {{ booking.package.name }} ({{ booking.package.code }})</p>
+<p><b>No. of People:</b> {{ booking.no_of_people }}</p>
+<p><b>Start Date:</b> {{ booking.start_date }}</p>
+<p><b>Total Amount:</b> ₹{{ booking.total_amount }}</p>
+<p><strong>Agent:</strong> {{ booking.agent }}</p>
+
+<hr>
+<a href="{% url 'package_form' %}">Book Another Package</a>
+{% endblock %}
