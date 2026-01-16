@@ -1,0 +1,37 @@
+{% extends "mela/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="glass-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h3 class="mb-1 text-warning">✅ Customer Registration Done!!</h3>
+                    <p class="text-light small mb-0">Here are the details you just saved.</p>
+                </div>
+            
+            </div>
+
+            <div class="table-responsive mb-3">
+                <table class="table table-dark table-striped align-middle mb-0">
+                    <tbody>
+                        <tr><th scope="row"> FullName</th><td>{{ customer.name }}</td></tr>
+                        <tr><th scope="row">Email Address</th><td>{{ customer.email }}</td></tr>
+                        <tr><th scope="row">Gender</th><td>{{ customer.get_gender_display }}</td></tr>
+                        <tr><th scope="row">Age</th><td>{{ customer.age }}</td></tr>
+                        <tr><th scope="row">Address</th><td>{{ customer.address }}</td></tr>
+                        <tr><th scope="row">City</th><td>{{ customer.city }}</td></tr>
+                        <tr><th scope="row">Mobile Number</th><td>{{ customer.mobile_no }}</td></tr>
+                        <tr><th scope="row">Aadhar card Number</th><td>{{ customer.aadhar }}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{% url 'customer_register' %}" class="btn btn-success">Register Another</a>
+                <a href="{% url 'home' %}" class="btn btn-outline-light">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
