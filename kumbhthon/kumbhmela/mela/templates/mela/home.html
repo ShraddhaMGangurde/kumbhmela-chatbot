@@ -1,0 +1,58 @@
+{% extends "mela/base.html" %}
+
+{% block hero %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title"><b>Welcome to Kumbh Mela 2026</b><h1>
+            <p class="hero-subtitle">Experience the divine journey with seamless registration, accommodation, and package bookings</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="professional-card">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Choose from our comprehensive range of services</p>
+
+        <div class="dashboard-grid">
+            <a href="{% url 'customer_register' %}" class="dash-card">
+                <span class="card-icon">🧑‍🤝‍🧑</span>
+                <h3 class="card-title"><b>Customer Registration</b></h3>
+            </a>
+
+            <a href="{% url 'parking_register' %}" class="dash-card">
+                <span class="card-icon">🚗</span>
+                <h3 class="card-title"><b>Parking Registration</b></h3>
+            </a>
+
+            <a href="{% url 'package_booking' %}" class="dash-card">
+                <span class="card-icon">📦</span>
+                <h3 class="card-title"><b>Package Booking</b></h3>
+            </a>
+
+            <a href="{% url 'parking_allotment' %}" class="dash-card">
+                <span class="card-icon">🅿</span>
+                <h3 class="card-title"><b>Parking Allotment</b></h3>
+            </a>
+
+            <a href="{% url 'hotel_register' %}" class="dash-card">
+                <span class="card-icon">🏨</span>
+                <h3 class="card-title"><b>Hotel Registration</b></h3>
+            </a>
+
+            <a href="{% url 'agent_list' %}" class="dash-card">
+                <span class="card-icon">🧑‍💼</span>
+                <h3 class="card-title"><b>Agents</b></h3>
+            </a>
+
+            <a href="{% url 'business_list' %}" class="dash-card">
+                <span class="card-icon">🏪</span>
+                <h3 class="card-title"><b>Businesses</b></h3>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
