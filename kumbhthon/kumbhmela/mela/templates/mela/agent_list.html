@@ -1,0 +1,562 @@
+{% extends "mela/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="agent-list-card">
+                <div class="list-header">
+                    <div class="header-content">
+                        <div class="header-icon">🧑‍💼</div>
+                        <div>
+                            <h2 class="list-title">Agent Management</h2>
+                            <p class="list-subtitle">Manage all agents with a clear, organized view</p>
+                        </div>
+                    </div>
+                    <a href="{% url 'agent_create' %}" class="add-btn">
+                        <span class="btn-icon">+</span>
+                        <span class="btn-text">Add New Agent</span>
+                    </a>
+                </div>
+
+                {% if agents %}
+                <div class="table-container">
+                    <div class="table-wrapper">
+                        <table class="agent-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span class="th-icon">🆔</span>
+                                        <span>Agent ID</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">👤</span>
+                                        <span>Name</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">📱</span>
+                                        <span>Mobile Number</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">📍</span>
+                                        <span>Location</span>
+                                    </th>
+                                    <th class="text-end">
+                                        <span class="th-icon">💰</span>
+                                        <span>Commission Rate</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in agents %}
+                                <tr class="table-row" data-agent-id="{{ a.agent_id }}">
+                                    <td>
+                                        <span class="agent-id-badge">{{ a.agent_id }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="agent-name">
+                                            <strong>{{ a.name }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="tel:{{ a.mobile_no }}" class="mobile-link">
+                                            <span class="mobile-icon">📱</span>
+                                            {{ a.mobile_no }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <span class="location-text">
+                                            <span class="location-icon">📍</span>
+                                            {{ a.location }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="commission-badge">{{ a.commission_rate }}%</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-footer">
+                    <div class="footer-info">
+                        <span class="info-icon">📊</span>
+                        <span>Total Agents: <strong>{{ agents|length }}</strong></span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3 class="empty-title">No Agents Yet</h3>
+                    <p class="empty-text">Get started by adding your first agent to the system.</p>
+                    <a href="{% url 'agent_create' %}" class="empty-btn">
+                        <span class="btn-icon">+</span>
+                        Add Your First Agent
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Agent List Card */
+.agent-list-card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    animation: slideUp 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.agent-list-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+}
+
+/* Header */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid var(--bg-gray);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icon {
+    font-size: 48px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.list-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.list-subtitle {
+    color: var(--text-light);
+    font-size: 15px;
+    margin: 5px 0 0 0;
+}
+
+.add-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    touch-action: manipulation;
+    min-height: 56px;
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+    color: white;
+}
+
+.add-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+/* Table Container */
+.table-container {
+    overflow-x: auto;
+    margin: -10px;
+    padding: 10px;
+}
+
+.table-wrapper {
+    min-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+}
+
+/* Table Styles */
+.agent-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-white);
+    margin: 0;
+}
+
+.agent-table thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+}
+
+.agent-table thead th {
+    padding: 20px 18px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: white;
+    white-space: nowrap;
+    position: relative;
+}
+
+.agent-table thead th:first-child {
+    padding-left: 24px;
+}
+
+.agent-table thead th:last-child {
+    padding-right: 24px;
+}
+
+.th-icon {
+    margin-right: 8px;
+    font-size: 16px;
+    display: inline-block;
+}
+
+.agent-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    background: var(--bg-white);
+    cursor: pointer;
+}
+
+.agent-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.agent-table tbody tr:hover {
+    background: rgba(255, 107, 53, 0.05);
+    transform: translateX(4px);
+    box-shadow: -4px 0 0 var(--primary-color);
+}
+
+.agent-table tbody tr:active {
+    transform: translateX(2px);
+    background: rgba(255, 107, 53, 0.08);
+}
+
+.agent-table tbody td {
+    padding: 20px 18px;
+    vertical-align: middle;
+    color: var(--text-dark);
+    font-size: 15px;
+}
+
+.agent-table tbody td:first-child {
+    padding-left: 24px;
+}
+
+.agent-table tbody td:last-child {
+    padding-right: 24px;
+}
+
+/* Table Content Styles */
+.agent-id-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.15) 100%);
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.agent-name {
+    font-size: 15px;
+}
+
+.agent-name strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.mobile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+}
+
+.mobile-link:hover {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.mobile-link:active {
+    transform: scale(0.98);
+}
+
+.mobile-icon {
+    font-size: 16px;
+}
+
+.location-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dark);
+}
+
+.location-icon {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+.commission-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.15) 100%);
+    color: var(--success-color);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    min-width: 70px;
+    text-align: center;
+}
+
+/* Table Footer */
+.table-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid var(--bg-gray);
+    display: flex;
+    justify-content: center;
+}
+
+.footer-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.info-icon {
+    font-size: 18px;
+}
+
+.footer-info strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.empty-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.empty-text {
+    color: var(--text-light);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.empty-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    touch-action: manipulation;
+    min-height: 56px;
+}
+
+.empty-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+    color: white;
+}
+
+.empty-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .agent-list-card {
+        padding: 25px 20px;
+    }
+    
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .header-icon {
+        font-size: 40px;
+    }
+    
+    .list-title {
+        font-size: 26px;
+    }
+    
+    .add-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .agent-table thead th,
+    .agent-table tbody td {
+        padding: 14px 12px;
+        font-size: 14px;
+    }
+    
+    .agent-table thead th:first-child,
+    .agent-table tbody td:first-child {
+        padding-left: 16px;
+    }
+    
+    .agent-table thead th:last-child,
+    .agent-table tbody td:last-child {
+        padding-right: 16px;
+    }
+    
+    .th-icon {
+        display: none;
+    }
+    
+    .mobile-icon,
+    .location-icon {
+        display: none;
+    }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+    .agent-table tbody tr {
+        min-height: 60px;
+    }
+    
+    .agent-table tbody td {
+        padding: 18px 16px;
+    }
+    
+    .mobile-link,
+    .add-btn,
+    .empty-btn {
+        min-height: 56px;
+    }
+}
+
+/* Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add row click animation
+    const rows = document.querySelectorAll('.table-row');
+    rows.forEach(row => {
+        row.addEventListener('touchstart', function() {
+            this.style.transform = 'translateX(2px)';
+        });
+        
+        row.addEventListener('touchend', function() {
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+    
+    // Add smooth scroll for mobile
+    if (window.innerWidth <= 768) {
+        const tableContainer = document.querySelector('.table-container');
+        if (tableContainer) {
+            tableContainer.style.webkitOverflowScrolling = 'touch';
+        }
+    }
+});
+</script>
+{% endblock %}
