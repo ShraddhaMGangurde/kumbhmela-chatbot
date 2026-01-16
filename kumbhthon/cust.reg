@@ -1,0 +1,22 @@
+print("********* Welcome to Kumbh Mela 2025 **********\n")
+
+name = input("Enter your Name: ")
+email = input("Enter your Email ID: ")
+gender = input("Enter your Gender (M/F/O): ")
+age = int(input("Enter your Age: "))
+address = input("Enter your Address: ")
+city = input("Enter your City: ")
+Mobile_No = int(input("Enter your Mobile Number: "))
+aadhar = int(input("Enter your Aadhar Number: ")) 
+
+print("\n========== Registration Details ==========\n")
+print(f"Name: {name}")
+print(f"Email ID: {email}")
+print(f"Gender: {gender}")
+print(f"Age: {age}")
+print(f"Address: {address}")
+print(f"City: {city}")
+print(f"Mobile Number: {Mobile_No}")
+print(f"Aadhar Number: {aadhar}")
+
+print("\n===== Thank You for Registration! =====")
