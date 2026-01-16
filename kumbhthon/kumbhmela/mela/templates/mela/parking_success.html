@@ -1,0 +1,14 @@
+{% extends "mela/base.html" %}
+
+{% block content %}
+<h2>Parking Registered Successfully Done !!</h2>
+
+<p><strong>Name:</strong> {{ parking.name }}</p>
+<p><strong>Vehicle No:</strong> {{ parking.vehicle_no }}</p>
+<p><strong>Mobile:</strong> {{ parking.mobile_no }}</p>
+<p><strong>Vehicle Type:</strong> {{ parking.get_vehicle_type_display }}</p>
+<p><strong>Hours:</strong> {{ parking.hours }}</p>
+<p><strong>Total Amount:</strong> ₹{{ parking.total_amount }}</p>
+
+<a href="{% url 'parking_register' %}">Register another parking</a>
+{% endblock %}
