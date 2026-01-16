@@ -1,0 +1,596 @@
+{% extends "mela/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="business-list-card">
+                <div class="list-header">
+                    <div class="header-content">
+                        <div class="header-icon">🏪</div>
+                        <div>
+                            <h2 class="list-title">Business Management</h2>
+                            <p class="list-subtitle">Track registered businesses in one glance</p>
+                        </div>
+                    </div>
+                    <a href="{% url 'business_create' %}" class="add-btn">
+                        <span class="btn-icon">+</span>
+                        <span class="btn-text">Add New Business</span>
+                    </a>
+                </div>
+
+                {% if businesses %}
+                <div class="table-container">
+                    <div class="table-wrapper">
+                        <table class="business-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span class="th-icon">🆔</span>
+                                        <span>Business ID</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">🏢</span>
+                                        <span>Business Name</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">👤</span>
+                                        <span>Owner Name</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">🏷️</span>
+                                        <span>Type</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">📍</span>
+                                        <span>Location</span>
+                                    </th>
+                                    <th>
+                                        <span class="th-icon">📱</span>
+                                        <span>Contact</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for b in businesses %}
+                                <tr class="table-row" data-business-id="{{ b.business_id }}">
+                                    <td>
+                                        <span class="business-id-badge">{{ b.business_id }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="business-name">
+                                            <strong>{{ b.business_name }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="owner-name">{{ b.owner_name }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="business-type-badge">{{ b.business_type }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="location-info">
+                                            <span class="location-icon">📍</span>
+                                            <div class="location-details">
+                                                <span class="location-area">{{ b.area }}</span>
+                                                <span class="location-address">Shop {{ b.shop_no }}, Lane {{ b.lane_no }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="tel:{{ b.contact_no }}" class="mobile-link">
+                                            <span class="mobile-icon">📱</span>
+                                            {{ b.contact_no }}
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-footer">
+                    <div class="footer-info">
+                        <span class="info-icon">📊</span>
+                        <span>Total Businesses: <strong>{{ businesses|length }}</strong></span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3 class="empty-title">No Businesses Yet</h3>
+                    <p class="empty-text">Get started by adding your first business to the system.</p>
+                    <a href="{% url 'business_create' %}" class="empty-btn">
+                        <span class="btn-icon">+</span>
+                        Add Your First Business
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Business List Card */
+.business-list-card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    animation: slideUp 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.business-list-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+}
+
+/* Header */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid var(--bg-gray);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icon {
+    font-size: 48px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.list-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.list-subtitle {
+    color: var(--text-light);
+    font-size: 15px;
+    margin: 5px 0 0 0;
+}
+
+.add-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    touch-action: manipulation;
+    min-height: 56px;
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+    color: white;
+}
+
+.add-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+/* Table Container */
+.table-container {
+    overflow-x: auto;
+    margin: -10px;
+    padding: 10px;
+}
+
+.table-wrapper {
+    min-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+}
+
+/* Table Styles */
+.business-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-white);
+    margin: 0;
+}
+
+.business-table thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+}
+
+.business-table thead th {
+    padding: 20px 18px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: white;
+    white-space: nowrap;
+    position: relative;
+}
+
+.business-table thead th:first-child {
+    padding-left: 24px;
+}
+
+.business-table thead th:last-child {
+    padding-right: 24px;
+}
+
+.th-icon {
+    margin-right: 8px;
+    font-size: 16px;
+    display: inline-block;
+}
+
+.business-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    background: var(--bg-white);
+    cursor: pointer;
+}
+
+.business-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.business-table tbody tr:hover {
+    background: rgba(255, 107, 53, 0.05);
+    transform: translateX(4px);
+    box-shadow: -4px 0 0 var(--primary-color);
+}
+
+.business-table tbody tr:active {
+    transform: translateX(2px);
+    background: rgba(255, 107, 53, 0.08);
+}
+
+.business-table tbody td {
+    padding: 20px 18px;
+    vertical-align: middle;
+    color: var(--text-dark);
+    font-size: 15px;
+}
+
+.business-table tbody td:first-child {
+    padding-left: 24px;
+}
+
+.business-table tbody td:last-child {
+    padding-right: 24px;
+}
+
+/* Table Content Styles */
+.business-id-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.15) 100%);
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.business-name {
+    font-size: 15px;
+}
+
+.business-name strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.owner-name {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.business-type-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, rgba(255, 165, 0, 0.1) 0%, rgba(255, 165, 0, 0.15) 100%);
+    color: var(--secondary-color);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    border: 1px solid rgba(255, 165, 0, 0.2);
+}
+
+.location-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.location-icon {
+    font-size: 16px;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+.location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.location-area {
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.location-address {
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+.mobile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+}
+
+.mobile-link:hover {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.mobile-link:active {
+    transform: scale(0.98);
+}
+
+.mobile-icon {
+    font-size: 16px;
+}
+
+/* Table Footer */
+.table-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid var(--bg-gray);
+    display: flex;
+    justify-content: center;
+}
+
+.footer-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.info-icon {
+    font-size: 18px;
+}
+
+.footer-info strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.empty-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.empty-text {
+    color: var(--text-light);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.empty-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    touch-action: manipulation;
+    min-height: 56px;
+}
+
+.empty-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+    color: white;
+}
+
+.empty-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .business-list-card {
+        padding: 25px 20px;
+    }
+    
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .header-icon {
+        font-size: 40px;
+    }
+    
+    .list-title {
+        font-size: 26px;
+    }
+    
+    .add-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .business-table thead th,
+    .business-table tbody td {
+        padding: 14px 12px;
+        font-size: 14px;
+    }
+    
+    .business-table thead th:first-child,
+    .business-table tbody td:first-child {
+        padding-left: 16px;
+    }
+    
+    .business-table thead th:last-child,
+    .business-table tbody td:last-child {
+        padding-right: 16px;
+    }
+    
+    .th-icon {
+        display: none;
+    }
+    
+    .mobile-icon,
+    .location-icon {
+        display: none;
+    }
+    
+    .location-details {
+        gap: 2px;
+    }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+    .business-table tbody tr {
+        min-height: 60px;
+    }
+    
+    .business-table tbody td {
+        padding: 18px 16px;
+    }
+    
+    .mobile-link,
+    .add-btn,
+    .empty-btn {
+        min-height: 56px;
+    }
+}
+
+/* Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add row click animation
+    const rows = document.querySelectorAll('.table-row');
+    rows.forEach(row => {
+        row.addEventListener('touchstart', function() {
+            this.style.transform = 'translateX(2px)';
+        });
+        
+        row.addEventListener('touchend', function() {
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+    
+    // Add smooth scroll for mobile
+    if (window.innerWidth <= 768) {
+        const tableContainer = document.querySelector('.table-container');
+        if (tableContainer) {
+            tableContainer.style.webkitOverflowScrolling = 'touch';
+        }
+    }
+});
+</script>
+{% endblock %}
