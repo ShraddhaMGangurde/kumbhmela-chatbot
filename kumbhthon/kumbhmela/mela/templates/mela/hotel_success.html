@@ -1,0 +1,16 @@
+{% extends "mela/base.html" %}
+
+{% block content %}
+<h2>Hotel Booking Successful Done !!</h2>
+
+<p><strong>Full Name:</strong> {{ booking.name }}</p>
+<p><strong>Age:</strong> {{ booking.age }}</p>
+<p><strong>Room Type:</strong> {{ booking.get_room_type_display }}</p>
+<p><strong>Days:</strong> {{ booking.days }}</p>
+<p><strong>Price per Day:</strong> ₹{{ booking.price_per_day }}</p>
+<p><strong>Total Cost:</strong> ₹{{ booking.total_cost }}</p>
+
+<hr>
+<a href="{% url 'hotel_register' %}">Book another room</a> |
+<a href="{% url 'home' %}">Back to Home</a>
+{% endblock %}
