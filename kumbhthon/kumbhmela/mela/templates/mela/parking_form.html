@@ -1,0 +1,27 @@
+{% extends 'mela/base.html' %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="professional-card">
+                <h2 class="text-center">🅿 Parking Registration</h2>
+                <p class="text-center mb-4" style="color: var(--text-light);">
+                    Register a parking spot quickly—fill in the details below.
+                </p>
+
+                <form method="post" novalidate class="needs-validation">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <div class="d-grid mt-5">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <span>Submit Registration</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
