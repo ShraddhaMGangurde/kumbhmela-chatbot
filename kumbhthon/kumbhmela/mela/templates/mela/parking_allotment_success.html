@@ -1,0 +1,20 @@
+{% extends "mela/base.html" %}
+
+{% block content %}
+<h2>Parking Allotment Successfully Done !!</h2>
+
+<p><b>Name:</b> {{ allotment.name }}</p>
+<p><b>Mobile:</b> {{ allotment.mobile_no }}</p>
+<p><b>Vehicle No:</b> {{ allotment.vehicle_no }}</p>
+<p><b>Vehicle Type:</b> {{ allotment.get_vehicle_type_display }}</p>
+
+<p><b>Location:</b> {{ allotment.location }}</p>
+<p><b>Lane No:</b> {{ allotment.lane_no }}</p>
+<p><b>Place No:</b> {{ allotment.place_no }}</p>
+
+<p><b>Hours:</b> {{ allotment.hours }}</p>
+<p><b>Total Amount:</b> ₹{{ allotment.total_amount }}</p>
+
+<a href="{% url 'parking_allotment' %}">Allot Another Parking</a>
+{% endblock %}
+
